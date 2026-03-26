@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tap Master</title>
+
+<style>
+body{
+    font-family: Arial;
+    text-align:center;
+    background:#111;
+    color:white;
+}
+
+h1{
+    margin-top:30px;
+}
+
+button{
+    padding:20px;
+    font-size:20px;
+    margin:10px;
+    border:none;
+    border-radius:10px;
+}
+
+#tapBtn{
+    background:#00c853;
+    color:white;
+}
+
+#startBtn{
+    background:#2962ff;
+    color:white;
+}
+</style>
+</head>
+
+<body>
+
+<h1>🔥 Tap Master</h1>
+<p>Tiempo: <span id="time">10</span></p>
+<p>Puntos: <span id="score">0</span></p>
+<p>Récord: <span id="highscore">0</span></p>
+
+<button id="startBtn" onclick="startGame()">Iniciar</button><br>
+<button id="tapBtn" onclick="tap()" disabled>TOCA!</button>
+
+<script>
+let score = 0;
+let time = 10;
+let gameActive = false;
+let timer;
+
+let highscore = localStorage.getItem("highscore") || 0;
+document.getElementById("highscore").innerText = highscore;
+
+function startGame(){
+    score = 0;
+    time = 10;
+    gameActive = true;
+
+    document.getElementById("score").innerText = score;
+    document.getElementById("time").innerText = time;
+    document.getElementById("tapBtn").disabled = false;
+
+    timer = setInterval(()=>{
+        time--;
+        document.getElementById("time").innerText = time;
+
+        if(time <= 0){
+            clearInterval(timer);
+            gameActive = false;
+            document.getElementById("tapBtn").disabled = true;
+
+            if(score > highscore){
+                highscore = score;
+                localStorage.setItem("highscore", highscore);
+                document.getElementById("highscore").innerText = highscore;
+                alert("🔥 Nuevo récord!");
+            }else{
+                alert("Tiempo terminado!");
+            }
+        }
+    },1000);
+}
+
+function tap(){
+    if(gameActive){
+        score++;
+        document.getElementById("score").innerText = score;
+    }
+}
+</script>
+
+</body>
+</html>
